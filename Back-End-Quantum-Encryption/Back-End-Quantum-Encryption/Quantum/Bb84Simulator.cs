@@ -145,10 +145,10 @@ public sealed class Bb84Simulator
     {
         if (o.QubitCount < 1 || o.QubitCount > Bb84Options.MaxQubits)
             throw new ArgumentOutOfRangeException(nameof(o.QubitCount), $"QubitCount must be between 1 and {Bb84Options.MaxQubits}.");
-        if (o.SampleFraction is < 0 or >= 1)
-            throw new ArgumentOutOfRangeException(nameof(o.SampleFraction), "SampleFraction must be at least 0 and less than 1.");
-        if (o.QberThreshold is < 0 or > 1)
-            throw new ArgumentOutOfRangeException(nameof(o.QberThreshold), "QberThreshold must be between 0 and 1.");
+        if (!double.IsFinite(o.SampleFraction) || o.SampleFraction is <= 0 or >= 1)
+            throw new ArgumentOutOfRangeException(nameof(o.SampleFraction), "SampleFraction must be greater than 0 and less than 1.");
+        if (!double.IsFinite(o.QberThreshold) || o.QberThreshold is < 0 or > 1)
+            throw new ArgumentOutOfRangeException(nameof(o.QberThreshold), "QberThreshold must be a number between 0 and 1.");
     }
 
     private static Basis RandomBasis(Random rng) =>

@@ -88,6 +88,9 @@ public class Bb84SimulatorTests
     [InlineData(10, 1.0, 0.11)]
     [InlineData(10, -0.1, 0.11)]
     [InlineData(10, 0.25, 1.5)]
+    [InlineData(10, 0.0, 0.11)]
+    [InlineData(10, double.NaN, 0.11)]
+    [InlineData(10, 0.25, double.NaN)]
     public void InvalidOptions_Throw(int qubits, double sample, double threshold)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
